@@ -7456,4 +7456,249 @@ select:focus {
   
 
   
-  
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --badge-bg: #dcfce7;
+    --badge-text: #166534;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pricing-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pricing-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #FF7700;
+  }
+
+  .pricing-header p {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Hide the functional checkbox */
+  .billing-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Toggle Switch Styling */
+  .toggle-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .toggle-switch {
+    width: 52px;
+    height: 28px;
+    background-color: var(--primary);
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .toggle-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .save-badge {
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  /* Label Highlighting States */
+  .label-annual { color: var(--text-muted); }
+  .label-monthly { color: var(--text-main); }
+
+  .billing-checkbox:checked ~ .toggle-container .toggle-switch::after {
+    transform: translateX(24px);
+  }
+  .billing-checkbox:checked ~ .toggle-container .label-monthly {
+    color: var(--text-muted);
+  }
+  .billing-checkbox:checked ~ .toggle-container .label-annual {
+    color: var(--text-main);
+  }
+
+  /* Pricing Grid */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+    text-align: left;
+    align-items: stretch;
+  }
+
+  /* Pricing Cards */
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Highlighted / Popular Tier */
+  .card.popular {
+    border: 2px solid var(--primary);
+    box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.15);
+  }
+
+  .popular-tag {
+    position: absolute;
+    top: -13px;
+    right: 1.5rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Price Display & Toggling Logic */
+  .price-box {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .price-amount {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .price-period {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .billing-note {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+
+  /* Default: Show Monthly, Hide Annual */
+  .price-annual { display: none; }
+  .price-monthly { display: block; }
+
+  /* Checked: Hide Monthly, Show Annual */
+  .billing-checkbox:checked ~ .pricing-grid .price-monthly {
+    display: none;
+  }
+  .billing-checkbox:checked ~ .pricing-grid .price-annual {
+    display: block;
+  }
+
+  /* Feature List */
+  .features {
+    list-style: none;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+    color: #334155;
+  }
+
+  .features li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  /* CTA Buttons */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    background-color: transparent;
+  }
+
+  .btn-outline:hover {
+    background-color: #f1f5f9;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
